@@ -109,9 +109,12 @@ function BridgeToSdkSync({ children }: { children: ReactNode }): ReactNode {
   return children;
 }
 
+// Only the bridge restores a session. Keep SDK pairing keys out of browser storage.
+const transientStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+
 export default function SdkSessionBridge({ children }: { children: ReactNode }) {
   return (
-    <NostrSessionProvider autoRestore={false} theme="la-crypta">
+    <NostrSessionProvider autoRestore={false} theme="la-crypta" signerStorage={transientStorage}>
       <BridgeToSdkSync>{children}</BridgeToSdkSync>
     </NostrSessionProvider>
   );

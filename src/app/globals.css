@@ -779,34 +779,3 @@ button:not(:disabled),
 .nui-modal {
   padding-bottom: max(32px, env(safe-area-inset-bottom, 0px));
 }
-
-/* "Open in signer app" deep-link injected by Nip46SignerDeepLink (a local
- * patch over the npm SDK; the fork already has this natively — see the
- * TSDoc comment in LoginModal.tsx). Mobile-only: a desktop user scans the
- * QR with their phone signer, but on mobile the QR is unscannable so
- * handing off to Amber / Nsec.app / Keychat via the `nostrconnect://`
- * URL scheme is the only ergonomic path. */
-.nui-open-signer {
-  display: none;
-}
-@media (max-width: 767px) {
-  .nui-open-signer {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    align-self: stretch;
-    padding: 12px 20px;
-    border-radius: 9999px;
-    background: var(--color-lc-green);
-    color: var(--color-lc-black);
-    font-weight: 700;
-    font-size: 14px;
-    text-decoration: none;
-    transition: background 0.15s, box-shadow 0.15s;
-  }
-  .nui-open-signer:active {
-    background: color-mix(in oklab, var(--color-lc-green) 88%, black 12%);
-  }
-  .nui-open-signer > span:first-child { font-size: 16px; line-height: 1; }
-}
